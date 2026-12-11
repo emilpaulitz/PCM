@@ -2,7 +2,7 @@
 clearvars -except gurobiAvailable projDir; clc;
 
 analysisPath = [projDir 'Data/analysis/panGenomeAnalysis/' ...
-    'demand_threshold_sensitivity/'];
+    'demandThresholdSensitivity/'];
 
 % load the union model for reference for the missingInOrg vector
 importVersion = 2;

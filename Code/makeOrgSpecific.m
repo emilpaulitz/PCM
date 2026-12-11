@@ -67,12 +67,12 @@ function [orgPcm, missingInOrg] = makeOrgSpecific(pcm, blastFilePath, ...
     % Update grRules with new mappings
     for i = 1:length(orgPcm.rxns)
 
+        currentUnionGpr = pcm.grRules{i};
+
         if any(strcmpi(currentUnionGpr, ...
                 {'pseudo', 'spontaneous', 'unknown'}))
             continue;
         end
-
-        currentUnionGpr = pcm.grRules{i};
     
         if isempty(orgRxnGenes{i})
 
@@ -80,7 +80,7 @@ function [orgPcm, missingInOrg] = makeOrgSpecific(pcm, blastFilePath, ...
             missingInOrg(i) = true;
 
             orgPcm.grRules{i} = char.empty;
-    
+
         elseif ~contains(currentUnionGpr, ' AND ', 'IgnoreCase', true)
             % AND is more complicated 
             orgPcm.grRules{i} = strjoin(unique(orgRxnGenes{i}), ' Or ');

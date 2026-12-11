@@ -8,10 +8,10 @@ importVersion = 2;
 
 % If false, reads the solved models and generates carved COBRA models
 solveLocally = false; % if true, set onlyWriteGurobiModel to false
-onlyWriteGurobiModel = true;
+onlyWriteGurobiModel = false;
 reGenerate = true; % Overwrite existing Gurobi models
 carvedModelOutPath = [projDir '/Data/analysis/panGenomeAnalysis/' ...
-    'demand_threshold_sensitivity/04_carved_models/'];
+    'demandThresholdSensitivity/04_carved_models/'];
 if onlyWriteGurobiModel && solveLocally
     error('onlyWriteGurobiModel and solveLocally should not both be true');
 end
@@ -66,7 +66,7 @@ for ratioDemand = 0.0:0.1:1.0
 	    org = orgs{orgIx};
         if onlyWriteGurobiModel
             gurobiModelOut = [projDir 'Data/analysis/' ...
-                'panGenomeAnalysis/demand_threshold_sensitivity/' ...
+                'panGenomeAnalysis/demandThresholdSensitivity/' ...
                 '02_gurobi_models/' org '_' num2str(ratioDemand)];
             if ~reGenerate && isfile([gurobiModelOut '.mps'])
                 continue
@@ -77,7 +77,7 @@ for ratioDemand = 0.0:0.1:1.0
             end
             gurobiModelOut = '';
             solvedModelsIn = [projDir 'Data/analysis/panGenomeAnalysis' ...
-                '/demand_threshold_sensitivity/03_model_solutions/' org ...
+                '/demandThresholdSensitivity/03_model_solutions/' org ...
                 '_' num2str(ratioDemand)];
         end
 
@@ -90,9 +90,9 @@ for ratioDemand = 0.0:0.1:1.0
 		pcm, org, requireAllSubunits, projDir);
 
         missingInOrgPath = [projDir 'Data/analysis/' ...
-                'panGenomeAnalysis/demand_threshold_sensitivity/' ...
+                'panGenomeAnalysis/demandThresholdSensitivity/' ...
                 '01_genetic_evidence_vectors/' org '.missingInOrg.mat'];
-        if ~isfile(missingInOrgPath)
+        if ~isfile(missingInOrgPath) || reGenerate
             save(missingInOrgPath, 'missingInOrg')
         end
 
@@ -113,13 +113,14 @@ for ratioDemand = 0.0:0.1:1.0
                    contains(pcm.subSystems, 'pseudo reaction') | ...
                    contains(pcm.subSystems, 'import') | ...
 		           contains(pcm.subSystems, 'exchange') | ...
+	               contains(pcm.subSystems, 'demand') | ...
 		           contains(pcm.subSystems, 'export')) = 0; ...
 	    rxn_scores(contains(pcm.subSystems, 'transport')) = 1;
 
         rxn_scoresPath = [projDir 'Data/analysis/' ...
-        'panGenomeAnalysis/demand_threshold_sensitivity/' ...
+        'panGenomeAnalysis/demandThresholdSensitivity/' ...
         '01_genetic_evidence_vectors/' org '.rxn_scores.mat'];
-        if ~isfile(rxn_scoresPath)
+        if ~isfile(rxn_scoresPath) || reGenerate
             save(rxn_scoresPath, 'rxn_scores')
         end
 

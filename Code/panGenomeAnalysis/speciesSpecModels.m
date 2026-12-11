@@ -80,6 +80,7 @@ for orgIx = length(orgs):-1:1
                contains(pcm.subSystems, 'pseudo reaction') | ...
                contains(pcm.subSystems, 'import') | ...
 	           contains(pcm.subSystems, 'exchange') | ...
+	           contains(pcm.subSystems, 'demand') | ...
 	           contains(pcm.subSystems, 'export')) = 0; ...
     rxn_scores(contains(pcm.subSystems, 'transport')) = 1;
     solved = false;
@@ -164,8 +165,6 @@ for orgIx = length(orgs):-1:1
     end
     writeCbModel(carved, 'fileName', ...
         outModelPath(modelPath, org, importVersion));
-
-    break
 end
 
 function outPath = outModelPath(modelPath, org, importVersion)
@@ -283,12 +282,12 @@ function [orgPcm, missingInOrg, orgRxnGenes] = makeSpeciesSpecificECAssoc(pcm, o
     % Update grRules with new mappings
     for i = 1:length(orgPcm.rxns)
 
+        currentUnionGpr = pcm.grRules{i};
+
         if any(strcmpi(currentUnionGpr, ...
                 {'pseudo', 'spontaneous', 'unknown'}))
             continue;
         end
-
-        currentUnionGpr = pcm.grRules{i};
     
         if isempty(orgRxnGenes{i})
 
