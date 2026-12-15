@@ -5,7 +5,7 @@ classdef panAraEcPcmAdapter < ModelAdapter
             
             % Directory where all model-specific files and scripts are kept.
             % Is assumed to follow the GECKO-defined folder structure.
-            obj.params.path = fullfile('/home/emil/Desktop/PhD-Synch/pan_chloroplast/pan_chl_model/PCM/Code/gecko', 'panAraEcPcm');
+            obj.params.path = fullfile('/home/emil/Desktop/PhD-Synch/pan_chloroplast/pan_chl_model/PCM_2nd_resubmission/PCM/Code/gecko', 'panAraEcPcm');
 
 			% Path to the conventional GEM that this ecModel will be based on.
 			obj.params.convGEM = fullfile(obj.params.path,'models','Ishikawa.pcm.v2.xml');

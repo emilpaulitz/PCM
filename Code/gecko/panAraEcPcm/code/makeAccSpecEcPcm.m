@@ -3,9 +3,9 @@
 % to move the DLKcat.tsv file
 clearvars -except gurobiAvailable projDir; clc;
 
-generateNew = false;
+generateNew = true;
 runDLKcatNew = true;
-checkInstalls = true;
+checkInstalls = false;
 defaultKCat = 26.5;
 
 %% check installations
