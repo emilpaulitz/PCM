@@ -47,4 +47,6 @@ end
 % Create a table with key names and field lengths
 resultTable = table(keyNames, fieldLengths, ...
     'VariableNames', {'Species', 'nRxns'});
-sortrows(resultTable, 'nRxns')
+resultTable = sortrows(resultTable, 'nRxns');
+outPath = [projDir 'Data/analysis/panGenomeAnalysis/modelSizes.csv'];
+writetable(resultTable, outPath, "WriteRowNames", true);

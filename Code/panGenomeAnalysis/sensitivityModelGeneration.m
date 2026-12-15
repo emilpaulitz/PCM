@@ -9,9 +9,12 @@ importVersion = 2;
 % If false, reads the solved models and generates carved COBRA models
 solveLocally = false; % if true, set onlyWriteGurobiModel to false
 onlyWriteGurobiModel = false;
-reGenerate = true; % Overwrite existing Gurobi models
+reGenerate = true; % Overwrite existing Gurobi models and carved models
 carvedModelOutPath = [projDir '/Data/analysis/panGenomeAnalysis/' ...
     'demandThresholdSensitivity/04_carved_models/'];
+if ~exist(carvedModelOutPath, 'dir')
+    mkdir(carvedModelOutPath);
+end
 if onlyWriteGurobiModel && solveLocally
     error('onlyWriteGurobiModel and solveLocally should not both be true');
 end
@@ -68,17 +71,27 @@ for ratioDemand = 0.0:0.1:1.0
             gurobiModelOut = [projDir 'Data/analysis/' ...
                 'panGenomeAnalysis/demandThresholdSensitivity/' ...
                 '02_gurobi_models/' org '_' num2str(ratioDemand)];
+            % Check if the directory exists, and create it if not
+            [dirPath, ~, ~] = fileparts(gurobiModelOut);
+            if ~exist(dirPath, 'dir')
+                mkdir(dirPath);
+            end
             if ~reGenerate && isfile([gurobiModelOut '.mps'])
                 continue
             end
         else
-            if isfile(outModelPath(carvedModelOutPath, org, importVersion, ratioDemand))
+            if ~reGenerate && isfile(outModelPath(carvedModelOutPath, org, importVersion, ratioDemand))
                 continue
             end
             gurobiModelOut = '';
             solvedModelsIn = [projDir 'Data/analysis/panGenomeAnalysis' ...
                 '/demandThresholdSensitivity/03_model_solutions/' org ...
                 '_' num2str(ratioDemand)];
+            % Check if the directory exists, and create it if not
+            [dirPath, ~, ~] = fileparts(solvedModelsIn);
+            if ~exist(dirPath, 'dir')
+                mkdir(dirPath);
+            end
         end
 
 	    disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%')
@@ -89,10 +102,16 @@ for ratioDemand = 0.0:0.1:1.0
 	    [orgPcm, missingInOrg, orgRxnGenes] = makeSpeciesSpecificECAssoc(...
 		pcm, org, requireAllSubunits, projDir);
 
+        % Output missingInOrgs
         missingInOrgPath = [projDir 'Data/analysis/' ...
                 'panGenomeAnalysis/demandThresholdSensitivity/' ...
                 '01_genetic_evidence_vectors/' org '.missingInOrg.mat'];
         if ~isfile(missingInOrgPath) || reGenerate
+            % Check if the directory exists, and create it if not
+            [dirPath, ~, ~] = fileparts(missingInOrgPath);
+            if ~exist(dirPath, 'dir')
+                mkdir(dirPath);
+            end
             save(missingInOrgPath, 'missingInOrg')
         end
 
@@ -108,20 +127,41 @@ for ratioDemand = 0.0:0.1:1.0
 
 	    rxn_scores = ones(length(orgPcm.rxns), 1);
 	    rxn_scores(logical(missingInOrg)) = -1;
-	    rxn_scores(strcmpi(pcm.grRules, 'unknown') | ...
-		           strcmpi(pcm.grRules, 'brenda evidence') | ...
+        rxn_scores(strcmpi(pcm.grRules, 'unknown') | ...
+	               strcmpi(pcm.grRules, 'brenda evidence') | ...
                    contains(pcm.subSystems, 'pseudo reaction') | ...
                    contains(pcm.subSystems, 'import') | ...
-		           contains(pcm.subSystems, 'exchange') | ...
+	               contains(pcm.subSystems, 'exchange') | ...
 	               contains(pcm.subSystems, 'demand') | ...
-		           contains(pcm.subSystems, 'export')) = 0; ...
+	               contains(pcm.subSystems, 'export')) = 0; ...
 	    rxn_scores(contains(pcm.subSystems, 'transport')) = 1;
 
+        % Output reaction scores
         rxn_scoresPath = [projDir 'Data/analysis/' ...
         'panGenomeAnalysis/demandThresholdSensitivity/' ...
         '01_genetic_evidence_vectors/' org '.rxn_scores.mat'];
         if ~isfile(rxn_scoresPath) || reGenerate
+            % Check if the directory exists, and create it if not
+            [dirPath, ~, ~] = fileparts(rxn_scoresPath);
+            if ~exist(dirPath, 'dir')
+                mkdir(dirPath);
+            end
             save(rxn_scoresPath, 'rxn_scores')
+        end
+
+        % Output which reactions actually have geneticEvidence
+        geneticEvidencePath = [projDir 'Data/analysis/' ...
+                'panGenomeAnalysis/demandThresholdSensitivity/' ...
+                '01_genetic_evidence_vectors/' org '.geneticEvidence.mat'];
+        if ~isfile(geneticEvidencePath) || reGenerate
+            % Check if the directory exists, and create it if not
+            [dirPath, ~, ~] = fileparts(geneticEvidencePath);
+            if ~exist(dirPath, 'dir')
+                mkdir(dirPath);
+            end
+            geneticEvidence = ~missingInOrg & ...
+                ~contains(pcm.subSystems, 'transport') & (rxn_scores == 1);
+            save(geneticEvidencePath, 'geneticEvidence')
         end
 
 	    solved = false;
@@ -216,7 +256,7 @@ for ratioDemand = 0.0:0.1:1.0
 	    end
 	    writeCbModel(carved, 'fileName', ...
 		outModelPath(carvedModelOutPath, org, importVersion, ratioDemand));
-	end
+    end
 end
 
 function outPath = outModelPath(modelPath, org, importVersion, ratioDemand)
@@ -240,7 +280,7 @@ function [orgPcm, missingInOrg, orgRxnGenes] = makeSpeciesSpecificECAssoc(pcm, o
     orgECFile = [projPath 'Data/EC_predictions/PredBy2Tool/' org '.tsv'];
     orgBLASTres = [projPath 'Data/BLAST_results_37_species/' org ...
         '.out.tsv'];
-    
+
     % Load EC prediction results
     orgECData = readtable(orgECFile, 'FileType', 'text', 'Delimiter', '\t');
     orgGenes = orgECData.Gene;
@@ -334,13 +374,13 @@ function [orgPcm, missingInOrg, orgRxnGenes] = makeSpeciesSpecificECAssoc(pcm, o
     % Update grRules with new mappings
     for i = 1:length(orgPcm.rxns)
 
+        currentUnionGpr = pcm.grRules{i};
+
         if any(strcmpi(currentUnionGpr, ...
                 {'pseudo', 'spontaneous', 'unknown'}))
             continue;
         end
 
-        currentUnionGpr = pcm.grRules{i};
-    
         if isempty(orgRxnGenes{i})
 
             % Mark reaction in the missingInOrg array if no mapping found

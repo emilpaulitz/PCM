@@ -38,7 +38,9 @@ data.species = cell(nModels, 1);
 data.nRxns = zeros(nModels, 1);
 data.nRxnsWithSupport = zeros(nModels, 1);
 data.nRxnsWithoutSupport = zeros(nModels, 1);
-data.nRxnsDiscarded = zeros(nModels, 1);
+data.nRxnsNeutral = zeros(nModels, 1);
+data.nRxnsDiscardedMissing = zeros(nModels, 1);
+data.nRxnsDiscardedGeneticEvid = zeros(nModels, 1);
 data.photoProdRatio = zeros(nModels, 1);
 data.heteroProdRatio = zeros(nModels, 1);
 
@@ -67,6 +69,7 @@ for t = 0.0:0.1:1.0
         orgsWorked(orgIx) = 1;
         load(currModelPath)
         load([analysisPath '01_genetic_evidence_vectors/' org '.missingInOrg.mat'])
+        load([analysisPath '01_genetic_evidence_vectors/' org '.geneticEvidence.mat'])
         load([analysisPath '01_genetic_evidence_vectors/' org '.rxn_scores.mat'])
         rxnsRetained = ismember(unionModel.rxns, model.rxns);
         [photoProd, heteroProd] = calcDemandRate(model, media);
@@ -75,19 +78,22 @@ for t = 0.0:0.1:1.0
         % number of reactions
         data.nRxns(modelIx) = length(model.rxns);
         % number of reactions with organism-specific genes
-        data.nRxnsWithSupport(modelIx) = sum(rxnsRetained & ~missingInOrg);
+        data.nRxnsWithSupport(modelIx) = sum(rxnsRetained & geneticEvidence);
         % number of reactions retained for biomass-generation or flux
         % consistency (excluding pseudo-reactions: -1 in rxn_scores)
         data.nRxnsWithoutSupport(modelIx) = sum(rxnsRetained & (rxn_scores == -1));
+        % number of reactions retained with neutral score
+        data.nRxnsNeutral(modelIx) = sum(rxnsRetained & (rxn_scores == 0));
         % number of reactions with evidence discarded for flux consistency reasons
-        data.nRxnsDiscarded(modelIx) = sum(~rxnsRetained & ~missingInOrg);
+        data.nRxnsDiscardedMissing(modelIx) = sum(~rxnsRetained & ~missingInOrg);
+        data.nRxnsDiscardedGeneticEvid(modelIx) = sum(~rxnsRetained & geneticEvidence);
         % actual demand production (ratio)
         data.photoProdRatio(modelIx) = photoProd / UnionPhotoProd;
         data.heteroProdRatio(modelIx) = heteroProd / unionHeteroProd;
 
         % PAV 
         rxnPAV = [rxnPAV; transpose(rxnsRetained)];
-        rxnPAVsupported = [rxnPAVsupported; transpose(rxnsRetained & ~missingInOrg)];
+        rxnPAVsupported = [rxnPAVsupported; transpose(rxnsRetained & geneticEvidence)];
         rxnPAVscore_zero = [rxnPAVscore_zero; transpose(rxnsRetained & (rxn_scores == 0))];
         rxnPAVunsupported = [rxnPAVunsupported; transpose(rxnsRetained & (rxn_scores == -1))];
     end
