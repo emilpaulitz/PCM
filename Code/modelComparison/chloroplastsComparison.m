@@ -271,7 +271,8 @@ for i = 1:length(fileList)
     else
         load([modelsDir fileList(i).name]);
     end
-    pcmGenes = unique([pcmGenes; setdiff(model.genes, unionGenes)]);
+    pcmGenes = unique([pcmGenes; ...
+        setdiff(strcat(orgs{i}, '_', model.genes), unionGenes)]);
 
     if contains(orgs{i}, 'Arabidopsis')
         disp(['Number of genes in Ara pcm: ' num2str(length(model.genes))]);

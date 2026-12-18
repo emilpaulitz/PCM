@@ -52,6 +52,8 @@ for i = 1:length(fileList)
     orgs{i} = baseName;
 end
 
+totalNumberGenesFound = 0;
+
 %% make org specific: replace gprs, find missing reactions
 for orgIx = length(orgs):-1:1
     org = orgs{orgIx};
@@ -63,6 +65,10 @@ for orgIx = length(orgs):-1:1
     % make org specific: replace gprs, find missing reactions
     [orgPcm, missingInOrg, orgRxnGenes] = makeSpeciesSpecificECAssoc(...
         pcm, org, requireAllSubunits, projDir);
+    % Flatten orgRxnGenes and count number of unique elements
+    totalNumberGenesFound = totalNumberGenesFound + ...
+                            numel(unique(vertcat(orgRxnGenes{:})));
+
     solInit = solveLP(orgPcm);
 
     % set up variables for carveMe procedure
@@ -166,6 +172,9 @@ for orgIx = length(orgs):-1:1
     writeCbModel(carved, 'fileName', ...
         outModelPath(modelPath, org, importVersion));
 end
+
+disp('We found this many genes associated to the model:')
+disp(totalNumberGenesFound)
 
 function outPath = outModelPath(modelPath, org, importVersion)
     outPath = [modelPath, 'species/', org, '.pcm.v'...
