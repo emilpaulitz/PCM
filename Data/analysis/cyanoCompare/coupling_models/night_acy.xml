@@ -58554,9 +58554,9 @@
       <groups:group metaid="meta_G_group15" sboTerm="SBO:0000633" groups:id="G_group15" groups:name="Fructose and mannose metabolism" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group16" sboTerm="SBO:0000633" groups:id="G_group16" groups:name="GMP synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="IMP dehydrogenase" groups:idRef="R_IMPDH_c"/>
           <groups:member groups:name="GMP synthase" groups:idRef="R_GMPS_c"/>
           <groups:member groups:name="AMP deaminase" groups:idRef="R_AMPDA_c"/>
+          <groups:member groups:name="IMP dehydrogenase" groups:idRef="R_IMPDH_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group17" sboTerm="SBO:0000633" groups:id="G_group17" groups:name="Galactolipids metabolism" groups:kind="partonomy"/>
@@ -58624,26 +58624,26 @@
       </groups:group>
       <groups:group metaid="meta_G_group62" sboTerm="SBO:0000633" groups:id="G_group62" groups:name="alanine synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Ala transaminase" groups:idRef="R_AlaTA_m"/>
           <groups:member groups:name="Ala transaminase" groups:idRef="R_AlaTA_p"/>
+          <groups:member groups:name="Ala transaminase" groups:idRef="R_AlaTA_m"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group63" sboTerm="SBO:0000633" groups:id="G_group63" groups:name="arginine synthesis,IMP synthesis,AMP synthesis" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group64" sboTerm="SBO:0000633" groups:id="G_group64" groups:name="asparagine synthesis,lysine synthesis,methionine synthesis" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group65" sboTerm="SBO:0000633" groups:id="G_group65" groups:name="aspartate synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Asp aminotransferase" groups:idRef="R_AspAT_m"/>
-          <groups:member groups:name="Asp aminotransferase" groups:idRef="R_AspAT_c"/>
           <groups:member groups:name="Asp aminotransferase" groups:idRef="R_AspAT_p"/>
           <groups:member groups:name="Asnase" groups:idRef="R_Asnase_c"/>
+          <groups:member groups:name="Asp aminotransferase" groups:idRef="R_AspAT_m"/>
+          <groups:member groups:name="Asp aminotransferase" groups:idRef="R_AspAT_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group66" sboTerm="SBO:0000633" groups:id="G_group66" groups:name="biomass reaction" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Nitrogen limiting biomass" groups:idRef="R_Bio_NLim"/>
           <groups:member groups:name="Light limiting biomass" groups:idRef="R_Bio_opt"/>
           <groups:member groups:name="Carbon limiting biomass" groups:idRef="R_Bio_CLim"/>
           <groups:member groups:name="Hydroxypyruvate transporter" groups:idRef="R_Tr_HPR1"/>
+          <groups:member groups:name="Nitrogen limiting biomass" groups:idRef="R_Bio_NLim"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group67" sboTerm="SBO:0000633" groups:id="G_group67" groups:name="carbon fixation" groups:kind="partonomy">
@@ -58653,21 +58653,31 @@
       </groups:group>
       <groups:group metaid="meta_G_group68" sboTerm="SBO:0000633" groups:id="G_group68" groups:name="cellulose synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="cellulose synthase" groups:idRef="R_CeS_c1"/>
           <groups:member groups:name="cellulose synthase" groups:idRef="R_CeS_c3"/>
+          <groups:member groups:name="cellulose synthase" groups:idRef="R_CeS_c1"/>
           <groups:member groups:name="cellulose synthase" groups:idRef="R_CeS_c2"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group69" sboTerm="SBO:0000633" groups:id="G_group69" groups:name="cysteine synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Ser O-acetyltransferase" groups:idRef="R_SerAcT_c"/>
           <groups:member groups:name="Cys synthase" groups:idRef="R_CysS_m"/>
           <groups:member groups:name="Cys synthase" groups:idRef="R_CysS_c"/>
           <groups:member groups:name="Ser O-acetyltransferase" groups:idRef="R_SerAcT_m"/>
+          <groups:member groups:name="Ser O-acetyltransferase" groups:idRef="R_SerAcT_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group70" sboTerm="SBO:0000633" groups:id="G_group70" groups:name="export" groups:kind="partonomy">
         <groups:listOfMembers>
+          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_p"/>
+          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_c"/>
+          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_h"/>
+          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_m"/>
+          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_p"/>
+          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_c"/>
+          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_h"/>
+          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_m"/>
+          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_p"/>
+          <groups:member groups:name="Export Val" groups:idRef="R_Ex_Val_c"/>
           <groups:member groups:name="Export Val" groups:idRef="R_Ex_Val_h"/>
           <groups:member groups:name="Export Val" groups:idRef="R_Ex_Val_m"/>
           <groups:member groups:name="Export Val" groups:idRef="R_Ex_Val_p"/>
@@ -58707,11 +58717,11 @@
           <groups:member groups:name="Export Glu" groups:idRef="R_Ex_Glu_h"/>
           <groups:member groups:name="Export Glu" groups:idRef="R_Ex_Glu_m"/>
           <groups:member groups:name="Export Glu" groups:idRef="R_Ex_Glu_p"/>
-          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_p"/>
+          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_h"/>
           <groups:member groups:name="Export Gly" groups:idRef="R_Ex_Gly_c"/>
           <groups:member groups:name="Export Gly" groups:idRef="R_Ex_Gly_h"/>
           <groups:member groups:name="Export Gly" groups:idRef="R_Ex_Gly_m"/>
-          <groups:member groups:name="Export Val" groups:idRef="R_Ex_Val_c"/>
+          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_m"/>
           <groups:member groups:name="Export Gly" groups:idRef="R_Ex_Gly_p"/>
           <groups:member groups:name="Export His" groups:idRef="R_Ex_His_c"/>
           <groups:member groups:name="Export His" groups:idRef="R_Ex_His_h"/>
@@ -58723,7 +58733,7 @@
           <groups:member groups:name="Export Ile" groups:idRef="R_Ex_Ile_p"/>
           <groups:member groups:name="Export Leu" groups:idRef="R_Ex_Leu_c"/>
           <groups:member groups:name="Export Leu" groups:idRef="R_Ex_Leu_h"/>
-          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_m"/>
+          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_c"/>
           <groups:member groups:name="Export Leu" groups:idRef="R_Ex_Leu_m"/>
           <groups:member groups:name="Export Leu" groups:idRef="R_Ex_Leu_p"/>
           <groups:member groups:name="Export lys" groups:idRef="R_Ex_Lys_c"/>
@@ -58746,33 +58756,23 @@
           <groups:member groups:name="Export Ser" groups:idRef="R_Ex_Ser_h"/>
           <groups:member groups:name="Export Ser" groups:idRef="R_Ex_Ser_m"/>
           <groups:member groups:name="Export Ser" groups:idRef="R_Ex_Ser_p"/>
-          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_c"/>
-          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_h"/>
-          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_m"/>
-          <groups:member groups:name="Export Thr" groups:idRef="R_Ex_Thr_p"/>
-          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_c"/>
-          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_h"/>
-          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_m"/>
-          <groups:member groups:name="Export Trp" groups:idRef="R_Ex_Trp_p"/>
-          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_c"/>
-          <groups:member groups:name="Export Tyr" groups:idRef="R_Ex_Tyr_h"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group71" sboTerm="SBO:0000633" groups:id="G_group71" groups:name="gluconeogenesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="PEP carboxylase" groups:idRef="R_PEPC1_c"/>
           <groups:member groups:name="PEP carboxylase" groups:idRef="R_PEPC2_c"/>
           <groups:member groups:name="Mal dehydrogenase" groups:idRef="R_MalDH1_c"/>
+          <groups:member groups:name="PEP carboxylase" groups:idRef="R_PEPC1_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group72" sboTerm="SBO:0000633" groups:id="G_group72" groups:name="gluconeogenesis,glycolysis" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group73" sboTerm="SBO:0000633" groups:id="G_group73" groups:name="glutamate degradation" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="SCA-SeA dehydrogenase" groups:idRef="R_SCASeADH_m"/>
           <groups:member groups:name="Glu dehydrogenase" groups:idRef="R_GluDH2NAD_m"/>
           <groups:member groups:name="GABA transaminase" groups:idRef="R_GABATA2_m"/>
           <groups:member groups:name="Glu decarboxylase" groups:idRef="R_GluDC_c"/>
           <groups:member groups:name="GABA transaminase" groups:idRef="R_GABATA1_m"/>
+          <groups:member groups:name="SCA-SeA dehydrogenase" groups:idRef="R_SCASeADH_m"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group74" sboTerm="SBO:0000633" groups:id="G_group74" groups:name="glutamate synthesis" groups:kind="partonomy">
@@ -58785,14 +58785,14 @@
       </groups:group>
       <groups:group metaid="meta_G_group75" sboTerm="SBO:0000633" groups:id="G_group75" groups:name="glutamine synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Gln synthetase" groups:idRef="R_GlnS_c"/>
           <groups:member groups:name="Gln synthetase" groups:idRef="R_GlnS_m"/>
+          <groups:member groups:name="Gln synthetase" groups:idRef="R_GlnS_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group76" sboTerm="SBO:0000633" groups:id="G_group76" groups:name="glycine synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="ACD oxidoreductase" groups:idRef="R_ACDOxRed_c"/>
           <groups:member groups:name="Thr aldolase" groups:idRef="R_ThrA_c"/>
+          <groups:member groups:name="ACD oxidoreductase" groups:idRef="R_ACDOxRed_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group77" sboTerm="SBO:0000633" groups:id="G_group77" groups:name="glycolysis" groups:kind="partonomy">
@@ -58804,7 +58804,6 @@
       </groups:group>
       <groups:group metaid="meta_G_group78" sboTerm="SBO:0000633" groups:id="G_group78" groups:name="import" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Export O2" groups:idRef="R_Ex_O2"/>
           <groups:member groups:name="Import CO2" groups:idRef="R_Im_CO2"/>
           <groups:member groups:name="Import H2O" groups:idRef="R_Im_H2O"/>
           <groups:member groups:name="Import Pi" groups:idRef="R_Im_Pi"/>
@@ -58812,6 +58811,7 @@
           <groups:member groups:name="Import NH4" groups:idRef="R_Im_NH4"/>
           <groups:member groups:name="Import SO4" groups:idRef="R_Im_SO4"/>
           <groups:member groups:name="Import H2S" groups:idRef="R_Im_H2S"/>
+          <groups:member groups:name="Export O2" groups:idRef="R_Ex_O2"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group79" sboTerm="SBO:0000633" groups:id="G_group79" groups:name="maintenance" groups:kind="partonomy">
@@ -58830,13 +58830,12 @@
       <groups:group metaid="meta_G_group81" sboTerm="SBO:0000633" groups:id="G_group81" groups:name="methionine synthesis,THF recycling" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group82" sboTerm="SBO:0000633" groups:id="G_group82" groups:name="nitrate assimilation" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="NO3 reductase" groups:idRef="R_NO3R1_c"/>
           <groups:member groups:name="NO3 reductase" groups:idRef="R_NO3R2_c"/>
+          <groups:member groups:name="NO3 reductase" groups:idRef="R_NO3R1_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group83" sboTerm="SBO:0000633" groups:id="G_group83" groups:name="nucleotide metabolism" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="adenylate kinase" groups:idRef="R_AMPK_c"/>
           <groups:member groups:name="Thymidylate synthase" groups:idRef="R_dTMPS_c"/>
           <groups:member groups:name="UMP/CMP kinase" groups:idRef="R_NMPK_c"/>
           <groups:member groups:name="Thymidine monophosphate kinase" groups:idRef="R_dTMPK_c"/>
@@ -58854,6 +58853,7 @@
           <groups:member groups:name="Ribonucleoside-diphosphate reductase" groups:idRef="R_UDPR_c"/>
           <groups:member groups:name="Deoxyuridine-triphosphatase" groups:idRef="R_dUTPP_c"/>
           <groups:member groups:name="Ribonucleoside-diphosphate reductase" groups:idRef="R_GDPR_c"/>
+          <groups:member groups:name="adenylate kinase" groups:idRef="R_AMPK_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group84" sboTerm="SBO:0000633" groups:id="G_group84" groups:name="oxidative phosphorylation" groups:kind="partonomy">
@@ -58878,10 +58878,10 @@
       <groups:group metaid="meta_G_group86" sboTerm="SBO:0000633" groups:id="G_group86" groups:name="photorespiration,glycine synthesis" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group87" sboTerm="SBO:0000633" groups:id="G_group87" groups:name="proline degradation" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="P5C dehydrogenase" groups:idRef="R_P5CDHNADP_m"/>
           <groups:member groups:name="Pro dehydrogenase" groups:idRef="R_ProDHNAD_m"/>
           <groups:member groups:name="Pro dehydrogenase" groups:idRef="R_ProDHNADP_m"/>
           <groups:member groups:name="P5C dehydrogenase" groups:idRef="R_P5CDHNAD_m"/>
+          <groups:member groups:name="P5C dehydrogenase" groups:idRef="R_P5CDHNADP_m"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group88" sboTerm="SBO:0000633" groups:id="G_group88" groups:name="proline synthesis" groups:kind="partonomy">
@@ -58889,8 +58889,8 @@
           <groups:member groups:name="GluSeA dehydrogenase" groups:idRef="R_GluSeADH_c"/>
           <groups:member groups:name="Urease" groups:idRef="R_Urease_m"/>
           <groups:member groups:name="Glu kinase" groups:idRef="R_GluK_m"/>
-          <groups:member groups:name="Glu kinase" groups:idRef="R_GluK_c"/>
           <groups:member groups:name="P5C reductase" groups:idRef="R_P5CRNAD_c"/>
+          <groups:member groups:name="Glu kinase" groups:idRef="R_GluK_c"/>
           <groups:member groups:name="GluSeA dehydrogenase" groups:idRef="R_GluSeADH_m"/>
           <groups:member groups:name="Orn aminotransferase" groups:idRef="R_OrnAT_m"/>
           <groups:member groups:name="spontaneous" groups:idRef="R_GluSeADA_c"/>
@@ -58906,15 +58906,14 @@
       </groups:group>
       <groups:group metaid="meta_G_group90" sboTerm="SBO:0000633" groups:id="G_group90" groups:name="pyruvate decarboxylation" groups:kind="partonomy">
         <groups:listOfMembers>
+          <groups:member groups:name="DHL acetyltransferase" groups:idRef="R_DHLAcT_m"/>
           <groups:member groups:name="Pyr dehydrogenase" groups:idRef="R_PyrDH1_m"/>
           <groups:member groups:name="Pyr dehydrogenase" groups:idRef="R_PyrDH2_m"/>
-          <groups:member groups:name="DHL acetyltransferase" groups:idRef="R_DHLAcT_m"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group91" sboTerm="SBO:0000633" groups:id="G_group91" groups:name="pyruvate decarboxylation,tricarboxylic acid cycle" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group92" sboTerm="SBO:0000633" groups:id="G_group92" groups:name="pyruvate metabolism" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Cit synthase" groups:idRef="R_CitS_c"/>
           <groups:member groups:name="Mal dehydrogenase" groups:idRef="R_MalDH2NADP_c"/>
           <groups:member groups:name="iCit dehydrogenase" groups:idRef="R_iCitDHNAD_c"/>
           <groups:member groups:name="Mal synthase" groups:idRef="R_MalS_c"/>
@@ -58922,6 +58921,7 @@
           <groups:member groups:name="Aconitase dehydration" groups:idRef="R_cACNDHA_c"/>
           <groups:member groups:name="Aconitase hydration" groups:idRef="R_cACNHA_c"/>
           <groups:member groups:name="iCit dehydrogenase" groups:idRef="R_iCitDHNADP_c"/>
+          <groups:member groups:name="Cit synthase" groups:idRef="R_CitS_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group93" sboTerm="SBO:0000633" groups:id="G_group93" groups:name="serine racemization" groups:kind="partonomy">
@@ -58931,24 +58931,24 @@
       </groups:group>
       <groups:group metaid="meta_G_group94" sboTerm="SBO:0000633" groups:id="G_group94" groups:name="starch degradation" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="disproportionating enzyme" groups:idRef="R_DPE2_c"/>
           <groups:member groups:name="(starch) phosphorylase" groups:idRef="R_StP21_c"/>
+          <groups:member groups:name="disproportionating enzyme" groups:idRef="R_DPE2_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group95" sboTerm="SBO:0000633" groups:id="G_group95" groups:name="starch degradation,sucrose degradation" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group96" sboTerm="SBO:0000633" groups:id="G_group96" groups:name="sucrose degradation" groups:kind="partonomy">
         <groups:listOfMembers>
           <groups:member groups:name="Fructofuranosidase" groups:idRef="R_FrcFD_c"/>
-          <groups:member groups:name="Suc synthase" groups:idRef="R_SucS_c"/>
           <groups:member groups:name="Fructokinase" groups:idRef="R_FrcK_c"/>
+          <groups:member groups:name="Suc synthase" groups:idRef="R_SucS_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group97" sboTerm="SBO:0000633" groups:id="G_group97" groups:name="sucrose synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="F6P kinase" groups:idRef="R_F6PK2_c"/>
+          <groups:member groups:name="S6P phosphorylase" groups:idRef="R_S6PPh_c"/>
           <groups:member groups:name="F26BP phosphorylase" groups:idRef="R_F26BPPh_c"/>
           <groups:member groups:name="S6P synthase" groups:idRef="R_S6PS_c"/>
-          <groups:member groups:name="S6P phosphorylase" groups:idRef="R_S6PPh_c"/>
+          <groups:member groups:name="F6P kinase" groups:idRef="R_F6PK2_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group98" sboTerm="SBO:0000633" groups:id="G_group98" groups:name="sucrose synthesis,gluconeogenesis,glycolysis" groups:kind="partonomy"/>
@@ -58958,6 +58958,16 @@
       <groups:group metaid="meta_G_group102" sboTerm="SBO:0000633" groups:id="G_group102" groups:name="tRNA biosynthesis" groups:kind="partonomy"/>
       <groups:group metaid="meta_G_group103" sboTerm="SBO:0000633" groups:id="G_group103" groups:name="transport" groups:kind="partonomy">
         <groups:listOfMembers>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC1C"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC2A"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC2B"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC2C"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC3A"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC3B"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC3C"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC4A"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC4B"/>
+          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC4C"/>
           <groups:member groups:name="SCA/Fum carrier" groups:idRef="R_Tr_SFC"/>
           <groups:member groups:name="B0,+-type amino acid transporter 1" groups:idRef="R_Tr_BAT11"/>
           <groups:member groups:name="B0,+-type amino acid transporter 1" groups:idRef="R_Tr_BAT12"/>
@@ -59074,31 +59084,21 @@
           <groups:member groups:name="Dicarboxylate transporter" groups:idRef="R_Tr_DIT2"/>
           <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC1A"/>
           <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC1B"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC1C"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC2A"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC2B"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC2C"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC3A"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC3B"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC3C"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC4A"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC4B"/>
-          <groups:member groups:name="Di-/ri-carboxylate carrier" groups:idRef="R_Tr_DTC4C"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group104" sboTerm="SBO:0000633" groups:id="G_group104" groups:name="trehalose synthesis" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="Tre phosphatase" groups:idRef="R_TPP_c"/>
           <groups:member groups:name="UDPG:G6P glucosyltransferase" groups:idRef="R_TPS_c"/>
+          <groups:member groups:name="Tre phosphatase" groups:idRef="R_TPP_c"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group105" sboTerm="SBO:0000633" groups:id="G_group105" groups:name="tricarboxylic acid cycle" groups:kind="partonomy">
         <groups:listOfMembers>
-          <groups:member groups:name="KG dehydrogenase" groups:idRef="R_KGDH_m"/>
           <groups:member groups:name="iCit dehydrogenase" groups:idRef="R_iCitDHNAD_m"/>
           <groups:member groups:name="DHL succinyltransferase" groups:idRef="R_DHLST_m"/>
           <groups:member groups:name="SCA-CoA ligase" groups:idRef="R_SCACoAL_m"/>
           <groups:member groups:name="Fum hydratase" groups:idRef="R_FumHA_m"/>
+          <groups:member groups:name="KG dehydrogenase" groups:idRef="R_KGDH_m"/>
         </groups:listOfMembers>
       </groups:group>
       <groups:group metaid="meta_G_group106" sboTerm="SBO:0000633" groups:id="G_group106" groups:name="tricarboxylic acid cycle,glyoxylate cycle" groups:kind="partonomy"/>
